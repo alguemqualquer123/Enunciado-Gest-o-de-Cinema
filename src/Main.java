@@ -39,7 +39,7 @@ public class Main {
         List<Filme> listaFilmes = cinema.listarFilmes();
         if (listaFilmes != null) {
             for (Filme f : listaFilmes) {
-                logger.info(f.toString());
+                logger.log(f.toString());
             }
         }
 
@@ -50,15 +50,15 @@ public class Main {
                 .filter(f -> f.getAvaliacao() > 7)
                 .collect(Collectors.toList());
         for (Filme f : filmesAcimaDe7) {
-            logger.info(f.toString());
+            logger.log(f.toString());
         }
 
-        logger.info(" Títulos dos filmes");
+        logger.info("Títulos dos filmes");
         List<String> titulos = cinema.getFilmes().stream()
                 .map(Filme::getTitulo)
                 .collect(Collectors.toList());
         for (String titulo : titulos) {
-            logger.info(titulo);
+            logger.log(titulo);
         }
 
         logger.info(" Soma das avaliações");
@@ -74,27 +74,26 @@ public class Main {
                 .orElse(0.0);
         logger.info("Média das avaliações: " + String.format("%.2f", mediaAvaliacoes));
 
-        logger.info(" FUNÇÕES AUXILIARES");
 
         logger.info(" Filmes do género Ação");
         List<Filme> filmesAcao = FuncoesAuxiliares.listarFilmesPorGenero(cinema.getFilmes(), "Ação");
         if (filmesAcao != null) {
             for (Filme f : filmesAcao) {
-                logger.info(f.toString());
+                logger.log(f.toString());
             }
         }
 
         logger.info(" Filme mais longo");
         Filme filmeMaisLongo = FuncoesAuxiliares.encontrarFilmeMaisLongo(cinema.getFilmes());
         if (filmeMaisLongo != null) {
-            logger.info(filmeMaisLongo.toString());
+            logger.log(filmeMaisLongo.toString());
         }
 
         logger.info(" Filmes com Leonardo DiCaprio");
         List<Filme> filmesLeonardo = FuncoesAuxiliares.filmesComAtor(cinema.getFilmes(), "Leonardo DiCaprio");
         if (filmesLeonardo != null) {
             for (Filme f : filmesLeonardo) {
-                logger.info(f.toString());
+                logger.log(f.toString());
             }
         }
 
